@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bad Bunny | Official Fan Club</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .hero {
+            background: linear-gradient(135deg, #ff006e 0%, #8338ec 100%);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Music Platforms Section */
+        .music-section {
+            padding: 50px 20px;
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #00f5ff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .platforms {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .spotify {
+            background: linear-gradient(135deg, #1DB954, #1ed760);
+        }
+
+        .audiomack {
+            background: linear-gradient(135deg, #FF6600, #ff8533);
+        }
+
+        .apple {
+            background: linear-gradient(135deg, #FA57C1, #ff85d5);
+        }
+
+        .youtube {
+            background: linear-gradient(135deg, #FF0000, #ff4444);
+        }
+
+        .soundcloud {
+            background: linear-gradient(135deg, #ff5500, #ff7733);
+        }
+
+        /* Applications Section */
+        .applications {
+            padding: 50px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-card {
+            background: linear-gradient(145deg, #1e1e2f, #252538);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .app-card h2 {
+            color: #ff006e;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .app-card h2 i {
+            font-size: 2rem;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.5rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00f5ff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            font-size: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff006e;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255,0,110,0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,0,110,0.6);
+        }
+
+        /* Gallery */
+        .gallery-section {
+            padding: 50px 20px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .featured-img {
+            grid-column: 1 / -1;
+            height: 350px !important;
+            border: 3px solid #ffd700;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 50px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+        }
+
+        .contact h2 {
+            color: #00f5ff;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .email-box {
+            background: linear-gradient(135deg, #ff006e, #8338ec);
+            padding: 25px 40px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 20px 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+            box-shadow: 0 15px 40px rgba(255,0,110,0.4);
+        }
+
+        .socials {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .socials a {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .socials a:hover {
+            background: #ff006e;
+            transform: translateY(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Success Message */
+        .success-msg {
+            display: none;
+            background: rgba(0,255,0,0.2);
+            border: 2px solid #00ff00;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .success-msg.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🔥 BAD BUNNY 🔥</h1>
+            <p>Benito Antonio Martínez Ocasio<br>Official Fan Club & Management</p>
+        </div>
+    </section>
+
+    <!-- Music Platforms -->
+    <section class="music-section">
+        <h2 class="section-title">🎵 Stream His Music 🎵</h2>
+        <div class="platforms">
+            <a href="https://open.spotify.com/artist/4q3ewBCX7sLwd24euuV69X" target="_blank" class="platform-btn spotify">
+                <i class="fab fa-spotify"></i> Spotify
+            </a>
+            <a href="https://audiomack.com/badbunny" target="_blank" class="platform-btn audiomack">
+                <i class="fas fa-music"></i> Audiomack
+            </a>
+            <a href="https://music.apple.com/us/artist/bad-bunny/1126808565" target="_blank" class="platform-btn apple">
+                <i class="fab fa-apple"></i> Apple Music
+            </a>
+            <a href="https://www.youtube.com/channel/UCmBA_wu8xGg1OfOkfW13QaQ" target="_blank" class="platform-btn youtube">
+                <i class="fab fa-youtube"></i> YouTube
+            </a>
+            <a href="https://soundcloud.com/badbunny15" target="_blank" class="platform-btn soundcloud">
+                <i class="fab fa-soundcloud"></i> SoundCloud
+            </a>
+        </div>
+    </section>
+
+    <!-- Applications -->
+    <section class="applications">
+        
+        <!-- Meet & Greet - $200 -->
+        <div class="app-card">
+            <h2><i class="fas fa-handshake"></i> Meet & Greet</h2>
+            <div class="price-tag">💰 $200.00 USD</div>
+            <p style="color: #aaa; margin-bottom: 20px;">Meet Benito in person + Photo + Exclusive Merch</p>
+            
+            <form action="https://formspree.io/f/xbdaqvjd" method="POST" onsubmit="handleSubmit(event, 'meet-greet')">
+                <input type="hidden" name="_subject" value="🔥 NEW Meet & Greet Application - $200">
+                <input type="hidden" name="price" value="$200.00">
+                
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="full_name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" required placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone" required placeholder="+1 (555) 000-0000">
+                </div>
+                
+                <div class="form-group">
+                    <label>City/State *</label>
+                    <input type="text" name="location" required placeholder="Where are you from?">
+                </div>
+                
+                <div class="form-group">
+                    <label>Preferred Concert Date *</label>
+                    <input type="date" name="concert_date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Why do you want to meet Bad Bunny? *</label>
+                    <textarea name="reason" required placeholder="Tell us your story..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Pay $200 & Apply Now
+                </button>
+                
+                <div class="success-msg" id="meet-greet-success">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #00ff00; margin-bottom: 10px;"></i>
+                    <h3>Application Sent!</h3>
+                    <p>Payment instructions will be emailed to you.</p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Fan Club Membership -->
+        <div class="app-card">
+            <h2 style="color: #00f5ff;"><i class="fas fa-id-card"></i> Fan Club Membership</h2>
+            <div class="price-tag" style="background: linear-gradient(135deg, #00f5ff, #0080ff); color: white;">💎 Starting at $50</div>
+            <p style="color: #aaa; margin-bottom: 20px;">Join the official fan club with exclusive benefits</p>
+            
+            <form action="https://formspree.io/f/xbdaqvjd" method="POST" onsubmit="handleSubmit(event, 'fan-club')">
+                <input type="hidden" name="_subject" value="🎫 NEW Fan Club Membership">
+                
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="full_name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" required placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Membership Type *</label>
+                    <select name="membership" required>
+                        <option value="">Select your membership...</option>
+                        <option value="Basic Fan - $50/year">⭐ Basic Fan - $50/year</option>
+                        <option value="Premium Fan - $100/year">⭐⭐ Premium Fan - $100/year</option>
+                        <option value="VIP Fan - $200/year">⭐⭐⭐ VIP Fan - $200/year</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Favorite Bad Bunny Song *</label>
+                    <input type="text" name="favorite_song" required placeholder="Your favorite song">
+                </div>
+                
+                <div class="form-group">
+                    <label>Why do you want to join? *</label>
+                    <textarea name="reason" required placeholder="Tell us why you're a fan..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" style="background: linear-gradient(135deg, #00f5ff, #0080ff);">
+                    <i class="fas fa-id-card"></i> Join Fan Club
+                </button>
+                
+                <div class="success-msg" id="fan-club-success">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #00ff00; margin-bottom: 10px;"></i>
+                    <h3>Welcome to the Club!</h3>
+                    <p>Check your email for payment instructions.</p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Backstage Pass -->
+        <div class="app-card">
+            <h2 style="color: #8338ec;"><i class="fas fa-star"></i> Backstage Pass</h2>
+            <div class="price-tag" style="background: linear-gradient(135deg, #8338ec, #ff006e); color: white;">👑 $500.00 USD</div>
+            <p style="color: #aaa; margin-bottom: 20px;">Ultimate VIP: Backstage + Soundcheck + Meet & Greet</p>
+            
+            <form action="https://formspree.io/f/xbdaqvjd" method="POST" onsubmit="handleSubmit(event, 'backstage')">
+                <input type="hidden" name="_subject" value="⭐ NEW Backstage Pass Application - $500">
+                <input type="hidden" name="price" value="$500.00">
+                
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="full_name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" required placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Concert *</label>
+                    <select name="concert" required>
+                        <option value="">Choose a concert...</option>
+                        <option value="Miami, FL">🌴 Miami, FL</option>
+                        <option value="Los Angeles, CA">🌴 Los Angeles, CA</option>
+                        <option value="New York, NY">🗽 New York, NY</option>
+                        <option value="San Juan, PR">🇵🇷 San Juan, PR</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Why do you deserve VIP access? *</label>
+                    <textarea name="deserve_reason" required placeholder="Tell us your story..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" style="background: linear-gradient(135deg, #8338ec, #ff006e);">
+                    <i class="fas fa-star"></i> Apply for VIP ($500)
+                </button>
+                
+                <div class="success-msg" id="backstage-success">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #00ff00; margin-bottom: 10px;"></i>
+                    <h3>VIP Application Received!</h3>
+                    <p>We'll contact you if selected.</p>
+                </div>
+            </form>
+        </div>
+
+    </section>
+
+    <!-- Gallery with NEW Grammy Photo -->
+    <section class="gallery-section">
+        <h2 class="section-title">📸 Photo Gallery 📸</h2>
+        <div class="gallery">
+            <!-- NEW Grammy Photo - Featured Large -->
+            <img src="/mnt/kimi/upload/34AB057C-37DA-4ADE-B51C-708CBDC5BDDC.jpg" alt="Bad Bunny Grammy Winner" class="featured-img">
+            
+            <!-- Other Photos -->
+            <img src="/mnt/kimi/upload/3C7BE13B-9A95-45DA-92AA-AF87D5FFBFA9.jpg" alt="Bad Bunny">
+            <img src="/mnt/kimi/upload/391D4D22-A44B-46BF-BD2D-3E66B5123FAC.jpg" alt="Bad Bunny">
+            <img src="/mnt/kimi/upload/7B15061D-5172-4B5F-AB6C-E8D999C07C68.jpg" alt="Bad Bunny">
+            <img src="/mnt/kimi/upload/C6F115B0-4755-45DC-AC0F-F978951FDBF5.jpg" alt="Bad Bunny">
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact">
+        <h2>📧 Management Contact</h2>
+        <p>For bookings, press, and business inquiries:</p>
+        
+        <div class="email-box">
+            <i class="fas fa-envelope"></i> kansleymark8@gmail.com
+        </div>
+        
+        <div class="socials">
+            <a href="https://instagram.com/badbunnypr" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/sanbenito" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://tiktok.com/@badbunny" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://facebook.com/BadBunnyOfficial" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Bad Bunny Fan Club | Made with 🔥 for Benito</p>
+    </footer>
+
+    <script>
+        function handleSubmit(e, formId) {
+            e.preventDefault();
+            const form = e.target;
+            const successDiv = document.getElementById(formId + '-success');
+            const btn = form.querySelector('.submit-btn');
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    successDiv.classList.add('show');
+                    form.reset();
+                    btn.innerHTML = '<i class="fas fa-check"></i> Sent!';
+                    setTimeout(() => {
+                        btn.innerHTML = formId === 'meet-greet' ? '<i class="fas fa-paper-plane"></i> Pay $200 & Apply Now' : 
+                                       formId === 'fan-club' ? '<i class="fas fa-id-card"></i> Join Fan Club' : 
+                                       '<i class="fas fa-star"></i> Apply for VIP ($500)';
+                        btn.disabled = false;
+                    }, 3000);
+                }
+            }).catch(error => {
+                alert('Error sending. Please email kansleymark8@gmail.com directly.');
+                btn.disabled = false;
+            });
+        }
+    </script>
+
+</body>
+</html>
